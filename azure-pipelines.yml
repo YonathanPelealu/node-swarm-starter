@@ -1,0 +1,32 @@
+# Same checks as .github/workflows/ci.yml, for teams on Azure DevOps.
+trigger:
+  branches:
+    include: [main]
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: Test
+    jobs:
+      - job: unit
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: "24.x"
+          - script: npm ci && npm test
+            workingDirectory: api
+            displayName: Install and test
+          - script: npm audit --omit=dev --audit-level=high
+            workingDirectory: api
+            displayName: Audit production dependencies
+
+  - stage: Build
+    dependsOn: Test
+    jobs:
+      - job: image
+        steps:
+          - script: docker build -t node-swarm-starter-api:$(Build.SourceVersion) ./api
+            displayName: Build API image
+          - script: docker compose -f stack.yml config --quiet
+            displayName: Validate stack file
