@@ -21,7 +21,7 @@ You need Docker with Swarm mode enabled.
 
 ```bash
 docker swarm init          # once, if this machine isn't in a swarm yet
-./scripts/deploy.sh demo   # builds the api image and deploys the stack
+bash scripts/deploy.sh demo   # builds the api image and deploys the stack
 
 docker stack ps demo       # wait until all tasks are Running
 curl http://localhost:8080/
