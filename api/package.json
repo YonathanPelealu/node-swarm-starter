@@ -1,0 +1,19 @@
+{
+  "name": "node-swarm-starter-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small Node.js + MongoDB API used to demonstrate a Docker Swarm deployment",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongodb": "^6.22.0"
+  }
+}
